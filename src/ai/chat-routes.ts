@@ -381,7 +381,7 @@ export function registerAiChatRoutes(
       },
       stream: toUIMessageStream({
         stream: result.stream,
-        // Reasoning models (o-series, Claude with extended thinking) emit
+        // Reasoning models (o-series, models with extended thinking) emit
         // `reasoning-start`/`reasoning-delta`/`reasoning-end` chunks. We
         // don't render them today — pass them through and the user sees a
         // stuck spinner during long thinks. Opt out at the boundary until

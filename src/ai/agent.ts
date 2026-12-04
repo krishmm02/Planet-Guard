@@ -2,7 +2,7 @@
  * One coordinator for the generated app's two assistant surfaces:
  *
  * - the in-app assistant is the website AI chat UI;
- * - the local assistant is the user's Codex, Claude, or similar client.
+ * - the local assistant is the user's local AI coding client.
  *
  * The CLI only bridges a local assistant to these Worker routes. It does not
  * authorize or host either assistant.
@@ -36,7 +36,7 @@ export interface RegisterAgentOptions {
   tools: ToolFactory
   /** Enable the website AI chat UI. Defaults to true. */
   inApp?: boolean
-  /** Enable the user's local Codex/Claude/etc. assistant. Defaults to true. */
+  /** Enable the user's local AI assistant. Defaults to true. */
   local?: boolean
   /**
    * Optional app-specific gate for subscriptions, teams, roles, or app data.

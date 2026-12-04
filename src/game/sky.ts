@@ -1,7 +1,7 @@
 /**
  * "Today's sky": the daily, real-data campaign shared by the worker and the
  * browser. Built once per UTC day from NASA's near-Earth-object feed and the
- * DONKI space-weather feeds, with briefings written by Claude.
+ * DONKI space-weather feeds, with AI-written briefings.
  *
  * Only these trimmed fields ever reach the browser; raw NASA responses are
  * dropped on the server (they carry upstream API keys in their `links`).

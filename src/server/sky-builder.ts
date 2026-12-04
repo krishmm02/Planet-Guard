@@ -1,7 +1,7 @@
 /**
  * Builds and caches the daily sky.
  *
- * Cost model: NASA (3 calls) + one Claude call + up to 8 ElevenLabs lines,
+ * Cost model: NASA (3 calls) + one AI call + up to 8 ElevenLabs lines,
  * once per UTC day, no matter how many people play. The cron task in
  * src/cron.ts builds it just after midnight; getDailySky() also builds it
  * lazily if the cron hasn't run (first deploy, missed alarm).
@@ -12,7 +12,7 @@
 import type { ActionTools } from 'deepspace/worker'
 import { SKY_VERSION, utcDay, WAVE_COUNT, type Asteroid, type DailySky, type SpaceEvent, type WavePlan } from '../game/sky'
 
-const CLAUDE_MODEL = 'claude-sonnet-5-5'
+const BRIEFING_MODEL = 'claude-sonnet-5-5'
 
 // ─── NASA → trimmed game data ───────────────────────────────────────────────
 
@@ -155,7 +155,7 @@ export function planCampaign(asteroids: Asteroid[], flares: SpaceEvent[], cmes: 
   return { asteroids: asteroids.filter((a) => used.has(a.id)), events, waves }
 }
 
-// ─── Briefings (Claude) ─────────────────────────────────────────────────────
+// ─── Briefings (AI) ───────────────────────────────────────────────────────
 
 const BRIEFING_SYSTEM = `You are MISSION CONTROL for "Planet Guard", an arcade game where the player orbits Earth in a defense ship and shoots down asteroids.
 The data you're given is REAL, and every line must stay true to it:
@@ -194,7 +194,7 @@ function templateBriefings(waves: WavePlan[], byId: Map<string, Asteroid>, event
 const PAST_CUE = /\b(last|ago|earlier|recorded|observed|was|were|back on|replay\w*|on (january|february|march|april|may|june|july|august|september|october|november|december))\b/i
 
 /**
- * Backstop for the prompt: Claude's lines are spoken as fact, so reject any
+ * Backstop for the prompt: The model's lines are spoken as fact, so reject any
  * line with a number that isn't in the source data (rounding allowed), or a
  * space-weather mention with no past-tense cue. Returns why a line fails.
  */
@@ -241,7 +241,7 @@ async function writeBriefings(tools: ActionTools, waves: WavePlan[], byId: Map<s
     defeat: 'We lost the planet, pilot. On the bright side, the real ones are still millions of kilometers away. Run it again.',
   }
   const res = await tools.integration('anthropic/chat-completion', {
-    model: CLAUDE_MODEL,
+    model: BRIEFING_MODEL,
     max_tokens: 3000,
     // Structured output; thinking would just add latency (and has truncated JSON before).
     thinking: { type: 'disabled' },

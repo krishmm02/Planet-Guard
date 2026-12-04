@@ -11,9 +11,9 @@ const ROWS = [
     body: "Once a day the server pulls the near-Earth objects NASA is tracking for the coming week, plus the last two weeks of solar flares and coronal mass ejections. The week's objects are spread across 8 waves by size, and the biggest \"potentially hazardous\" one becomes the final boss. A flare's class (C, M, X) sets how hard it blacks out your shields, and a CME's speed sets how hard it shoves the asteroids. Those storms already happened; the game replays them, and the briefings say when they were recorded.",
   },
   {
-    tag: 'anthropic/chat-completion',
+    tag: 'chat-completion',
     title: 'Mission control writes the day',
-    body: "Claude gets the day's real numbers and writes a briefing for every wave, plus the win and loss lines, in one structured call. If the call fails, plain template briefings are used and the game still runs.",
+    body: "An AI model gets the day's real numbers and writes a briefing for every wave, plus the win and loss lines, in one structured call. If the call fails, plain template briefings are used and the game still runs.",
   },
   {
     tag: 'elevenlabs/generate-speech',
@@ -40,7 +40,7 @@ export default function About() {
           <h1 className="mt-8 font-display text-4xl font-bold sm:text-5xl">How Planet Guard works</h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             An arcade game whose levels come from today&rsquo;s real space data, built on DeepSpace. The app holds no NASA,
-            Anthropic or ElevenLabs keys; every call goes through DeepSpace&rsquo;s integration proxy from the server.
+            AI or ElevenLabs keys; every call goes through DeepSpace&rsquo;s integration proxy from the server.
           </p>
           <div className="mt-8 space-y-3">
             {ROWS.map((r) => (

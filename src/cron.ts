@@ -1,6 +1,6 @@
 /**
  * Cron: pre-build the day's sky just after midnight UTC so the first player
- * of the day never waits on NASA + Claude. (getDailySky() also builds lazily
+ * of the day never waits on NASA + the AI briefing call. (getDailySky() also builds lazily
  * on a cache miss, so a missed alarm only costs one slower first load.)
  */
 
